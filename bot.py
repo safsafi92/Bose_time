@@ -31,18 +31,14 @@ def journalist():
                            timeout=15).text
         root = ET.fromstring(rss)
         titles = [i.findtext("title") for i in root.iter("item")][:10]
-        headlines = "\n".join(t for t in titles if t)
+        headlines = [t for t in titles if t]
         url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-        prompt = ("You are a crypto news journalist. Based ONLY on these headlines, "
-                  "reply in exactly this format:\nSENTIMENT: POSITIVE or NEGATIVE or NEUTRAL\n"
-                  "              + "<one short sentence in Moroccan Darija>\nHeadlines:\n" + "\n".(join(headlines)
-        r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY},
-                          json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=30).json()
+        prompt = "Crypto news analyst. Reply exactly: SENTIMENT: BULLISH or BEARISH or NEUTRAL\n<one short sentence in Moroccan Darija>\nHeadlines:\n" + "\n".join(headlines)        r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY},
+          r = requests.post(url,json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=30).json()
         text = r["candidates"][0]["content"]["parts"][0]["text"].strip()
-        sentiment = "NEGATIVE" if "NEGATIVE" in text.upper() else \
-                    "POSITIVE" if "POSITIVE" in text.upper() else "NEUTRAL"
-    return sentiment, text.split("\n", 1)[-1].strip()
-    except Exception as e:
+        sentiment = "NEGATIVE" if "BEARISH" in text.upper() else "POSITIVE" if "BULLISH" in text.upper() else "NEUTRAL"
+        return sentiment, text.split("\n", 1)[-1].strip() 
+        except Exception as e:
         print("journalist error:", e)
         return "NEUTRAL", "الصحافي ما قدرش يقرا الأخبار هاد الدورة"
 
