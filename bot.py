@@ -35,14 +35,13 @@ def journalist():
         url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
         prompt = ("You are a crypto news journalist. Based ONLY on these headlines, "
                   "reply in exactly this format:\nSENTIMENT: POSITIVE or NEGATIVE or NEUTRAL\n"
-                  "Reason in Moroccan Darija, one short sentence.\n\nHeadlines:\n" + headlines)
+                  "              + "<one short sentence in Moroccan Darija>\nHeadlines:\n" + "\n".join(headlines)}.\n\nHeadlines:\n" + headlines)
         r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY},
                           json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=30).json()
-        print("gemini raw:", str(r)[:500])
         text = r["candidates"][0]["content"]["parts"][0]["text"].strip()
         sentiment = "NEGATIVE" if "NEGATIVE" in text.upper() else \
                     "POSITIVE" if "POSITIVE" in text.upper() else "NEUTRAL"
-        return sentiment, text
+    return sentiment, text.split("\n", 1)[-1].strip()
     except Exception as e:
         print("journalist error:", e)
         return "NEUTRAL", "الصحافي ما قدرش يقرا الأخبار هاد الدورة"
@@ -91,6 +90,7 @@ sentiment, news_text = journalist()
 print("Journalist:", sentiment)
 lines = [f"📰 الصحافي: {sentiment}", news_text, ""]
 positions = get_positions()
+print("positions:", positions)
 for s in SYMBOLS:
     v = votes(s)
     profit = positions.get(s.replace("/", ""))
