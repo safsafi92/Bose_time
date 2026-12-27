@@ -35,7 +35,7 @@ def journalist():
         url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
         prompt = ("You are a crypto news journalist. Based ONLY on these headlines, "
                   "reply in exactly this format:\nSENTIMENT: POSITIVE or NEGATIVE or NEUTRAL\n"
-                  "              + "<one short sentence in Moroccan Darija>\nHeadlines:\n" + "\n".join(headlines)}.\n\nHeadlines:\n" + headlines)
+                  "              + "<one short sentence in Moroccan Darija>\nHeadlines:\n" + "\n".(join(headlines)
         r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY},
                           json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=30).json()
         text = r["candidates"][0]["content"]["parts"][0]["text"].strip()
