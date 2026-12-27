@@ -38,6 +38,7 @@ def journalist():
                   "Reason in Moroccan Darija, one short sentence.\n\nHeadlines:\n" + headlines)
         r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY},
                           json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=30).json()
+        print("gemini raw:", str(r)[:500])
         text = r["candidates"][0]["content"]["parts"][0]["text"].strip()
         sentiment = "NEGATIVE" if "NEGATIVE" in text.upper() else \
                     "POSITIVE" if "POSITIVE" in text.upper() else "NEUTRAL"
