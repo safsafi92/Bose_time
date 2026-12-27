@@ -33,7 +33,8 @@ def journalist():
         titles = [i.findtext("title") for i in root.iter("item")][:10]
         headlines = [t for t in titles if t]
         url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-        prompt = "Crypto news analyst. Reply exactly: SENTIMENT: BULLISH or BEARISH or NEUTRAL\n<one short sentence in Moroccan Darija>\nHeadlines:\n" + "\n".join(headlines)        r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY},
+        prompt = "Crypto news analyst. Reply exactly: SENTIMENT: BULLISH or BEARISH or NEUTRAL\n<one short sentence in Moroccan Darija>\nHeadlines:\n" + "\n".join(headlines)       
+        r = requests.post(url, headers={"x-goog-api-key": GEMINI_KEY},
           r = requests.post(url,json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=30).json()
         text = r["candidates"][0]["content"]["parts"][0]["text"].strip()
         sentiment = "NEGATIVE" if "BEARISH" in text.upper() else "POSITIVE" if "BULLISH" in text.upper() else "NEUTRAL"
