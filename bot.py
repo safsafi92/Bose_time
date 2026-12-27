@@ -32,7 +32,7 @@ def journalist():
         root = ET.fromstring(rss)
         titles = [i.findtext("title") for i in root.iter("item")][:10]
         headlines = "\n".join(t for t in titles if t)
-        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
         prompt = ("You are a crypto news journalist. Based ONLY on these headlines, "
                   "reply in exactly this format:\nSENTIMENT: POSITIVE or NEGATIVE or NEUTRAL\n"
                   "Reason in Moroccan Darija, one short sentence.\n\nHeadlines:\n" + headlines)
