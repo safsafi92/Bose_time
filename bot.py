@@ -38,7 +38,7 @@ def journalist():
         text = r["candidates"][0]["content"]["parts"][0]["text"].strip()        
         sentiment = "NEGATIVE" if "BEARISH" in text.upper() else "POSITIVE" if "BULLISH" in text.upper() else "NEUTRAL"
         return sentiment, text.split("\n", 1)[-1].strip() 
-        except Exception as e:
+    except Exception as e:
         print("journalist error:", e)
         return "NEUTRAL", "الصحافي ما قدرش يقرا الأخبار هاد الدورة"
 
